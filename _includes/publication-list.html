@@ -1,0 +1,11 @@
+<ul class="publication-list">
+  {% assign ordered_publications = site.publications | sort: "order" %}
+  {% for publication in ordered_publications %}
+  <li class="publication-item">
+    <strong>{{ publication.title }}</strong><br />
+    {{ publication.authors | markdownify }}
+    <p><em>{{ publication.venue }}</em>, {{ publication.year }}{% if publication.first_author %} &middot; First author{% endif %}</p>
+    {% if publication.code_note %}<p>{{ publication.code_note }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
