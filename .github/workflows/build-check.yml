@@ -30,12 +30,15 @@ jobs:
         run: bundle exec jekyll build --config _config.yml
         env:
           JEKYLL_ENV: production
-      - name: Verify profile and publication lists
+      - name: Verify profile sections
         run: |
-          grep -q "Academic Background" _site/index.html
-          grep -q "Research Experience" _site/index.html
-          grep -q "Skills" _site/index.html
-          grep -q "Contact" _site/index.html
-          test "$(grep -c 'class=\"publication-item\"' _site/index.html)" -eq 6
-          test "$(grep -c 'class=\"publication-item\"' _site/publications/index.html)" -eq 6
-          if grep -q "Your Name" _site/index.html; then exit 1; fi
+          grep -q 'Academic Background' _site/index.html
+          grep -q 'Research Experience' _site/index.html
+          grep -q 'Skills' _site/index.html
+          grep -q 'Contact' _site/index.html
+      - name: Verify publication counts
+        run: |
+          test $(grep -o 'publication-item' _site/index.html | wc -l) -eq 6
+          test $(grep -o 'publication-item' _site/publications/index.html | wc -l) -eq 6
+      - name: Verify no placeholder name
+        run: if grep -q 'Your Name' _site/index.html; then exit 1; fi
