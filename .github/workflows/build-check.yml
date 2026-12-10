@@ -30,3 +30,12 @@ jobs:
         run: bundle exec jekyll build --config _config.yml
         env:
           JEKYLL_ENV: production
+      - name: Verify profile and publication lists
+        run: |
+          grep -q "Academic Background" _site/index.html
+          grep -q "Research Experience" _site/index.html
+          grep -q "Skills" _site/index.html
+          grep -q "Contact" _site/index.html
+          test "$(grep -c 'class=\"publication-item\"' _site/index.html)" -eq 6
+          test "$(grep -c 'class=\"publication-item\"' _site/publications/index.html)" -eq 6
+          if grep -q "Your Name" _site/index.html; then exit 1; fi
