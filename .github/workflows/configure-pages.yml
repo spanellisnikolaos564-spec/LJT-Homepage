@@ -1,0 +1,22 @@
+name: Configure Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable GitHub Pages for workflow deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            echo "GitHub Pages is already configured."
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/pages" --method POST --field build_type=workflow
+          fi
